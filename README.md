@@ -48,11 +48,11 @@ Thủ tục báo lỗi bằng `SIGNAL` với mã riêng (52xxx: 2.1, 53001: 2.2.
 
 ## 3. Ứng dụng (Phần 3)
 
-Xem `app/README.md`.
+Cách chạy: tạo `.env` từ `.env.example` (điền mật khẩu MySQL), rồi `cd app && npm install && npm start` và mở http://localhost:3000. Chi tiết: `app/README.md`.
 
 | Màn hình | Nội dung | Phụ trách |
 |---|---|---|
-| 3.1 | Thêm / sửa / xoá chuyến xe (gọi thủ tục 2.1) | Khang |
+| 3.1 | Thêm / sửa / xoá chuyến xe (gọi thủ tục 2.1) | Khang (xong) |
 | 3.2 | Danh sách chuyến xe từ `sp_TraCuuChuyenXe`: tìm kiếm, sắp xếp, sửa/xoá trên từng dòng, mở form 3.1 để tạo mới | _(điền tên)_ |
 | 3.3 | Minh hoạ thủ tục 2.3 / hàm 2.4 (thống kê tải trọng) | _(điền tên)_ |
 

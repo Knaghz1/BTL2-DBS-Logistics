@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f6feb%22/%3E%3C/svg%3E">
+  <title>3.1 Quản lý chuyến xe · BTL2 Hệ CSDL</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="page-title">
+      <div>
+        <h1>Quản lý chuyến xe</h1>
+        <p>Thêm, sửa, xoá chuyến xe trung chuyển giữa các bưu cục. Mọi thao tác ghi đều gọi thủ tục
+          <code>sp_ThemChuyenXe</code>, <code>sp_CapNhatChuyenXe</code>, <code>sp_XoaChuyenXe</code>.</p>
+      </div>
+      <button class="btn btn-primary" id="btn-them">+ Thêm chuyến xe</button>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="summary" id="tom-tat"></div>
+        <label class="switch" title="Tắt để gửi thẳng dữ liệu xuống thủ tục và xem lỗi do CSDL trả về">
+          <input type="checkbox" id="kiem-tra-giao-dien" checked>
+          Kiểm tra dữ liệu ở giao diện
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="bang-chuyen-xe">
+          <thead>
+            <tr>
+              <th>Mã</th><th>Tuyến</th><th>Xuất phát dự kiến</th><th>Xuất phát thực tế</th>
+              <th>Phương tiện</th><th>Tài xế</th><th>Đơn hàng</th><th>Trạng thái</th><th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="9" class="empty">Đang tải…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="js/chuyen-xe.js"></script>
+</body>
+</html>

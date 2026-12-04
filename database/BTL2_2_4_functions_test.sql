@@ -106,8 +106,8 @@ BEGIN
     INSERT INTO DON_HANG (Ma_Don_Hang, Trang_Thai_Hien_Tai, Thoi_Diem_Tao, Tien_Thu_Ho_COD, Tien_COD_Thuc_Thu,
         Tong_Cuoc_Phi, Ma_Tai_Xe_Giao, Ma_Khach_Hang, Ma_Dich_Vu_Thuoc, Ma_Phieu_Doi_Soat, Ma_Phien_Doi_Soat_KH)
     VALUES
-        (191, 'NHAP', '2026-11-15 08:00:00', 400000, 0, 60000, 1, 6, 1, NULL, NULL),
-        (192, 'NHAP', '2026-11-16 08:00:00', 250000, 0, 50000, 1, 6, 1, NULL, NULL);
+        (191, 'NHAP', '2026-11-15 08:00:00', 400000, 0, 60000, 4, 6, 1, NULL, NULL),
+        (192, 'NHAP', '2026-11-16 08:00:00', 250000, 0, 50000, 5, 6, 1, NULL, NULL);
 
     INSERT INTO DIEM_DUNG (DH_Ma_Don_Hang, So_Thu_Tu, Loai_Diem, Dia_Chi_Chi_Tiet, Toa_Do_Dia_Ly, Ten_Lien_He, SDT_Lien_He, Trang_Thai_Thuc_Hien)
     VALUES

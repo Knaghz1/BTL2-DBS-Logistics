@@ -21,6 +21,12 @@ app.use('/api/chuyen-xe/tra-cuu', require('./routes/traCuu'));
 app.use('/api/chuyen-xe', require('./routes/chuyenXe'));
 // 3.3: đăng ký route tại đây khi hoàn thành, ví dụ:
 // app.use('/api/thong-ke', require('./routes/thongKe'));
+// Danh mục dùng chung (bưu cục, tài xế, phương tiện).
+app.use('/api/danh-muc', require('./routes/danhMuc'));
+// 3.1 - Thêm / sửa / xoá chuyến xe.
+app.use('/api/chuyen-xe', require('./routes/chuyenXe'));
+// 3.3 - Thống kê tải trọng & đối soát COD.
+app.use('/api/thong-ke', require('./routes/thongKe'));
 
 app.use('/api', (req, res) => {
   res.status(404).json({ ok: false, code: 404, message: `Không có API ${req.method} ${req.originalUrl}` });

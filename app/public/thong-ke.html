@@ -1,25 +1,128 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f6feb%22/%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231f6feb%22/%3E%3C/svg%3E">
   <title>3.3 Thống kê tải trọng · BTL2 Hệ CSDL</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <main>
     <div class="page-title">
       <div>
-        <h1>Thống kê tải trọng</h1>
-        <p>Màn hình 3.3: minh hoạ <code>sp_ThongKeTaiTrongChuyenXe</code> hoặc hàm của câu 2.4.</p>
+        <h1>Thống kê tải trọng chuyến xe</h1>
+        <p>Theo dõi hiệu suất khai thác tải trọng phương tiện và dòng tiền thu hộ (COD) chờ đối soát.</p>
       </div>
     </div>
-    <div class="card placeholder">Đang phát triển.</div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <form id="form-loc" style="padding: 16px;">
+        <div class="alert error" id="filter-error" hidden></div>
+        <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+          <div class="field">
+            <label for="f-trangThai">Trạng thái chuyến</label>
+            <select id="f-trangThai" name="trangThai">
+              <option value="">-- Tất cả trạng thái --</option>
+              <option value="CHO_XUAT_PHAT">Chờ xuất phát</option>
+              <option value="DANG_CHAY">Đang chạy</option>
+              <option value="DA_DEN">Đã đến</option>
+              <option value="DA_HUY">Đã huỷ</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-tuNgayDate">Dự kiến từ ngày (24h)</label>
+            <div style="display: flex; gap: 6px;">
+              <input id="f-tuNgayDate" type="date" style="flex: 1; min-width: 0;">
+              <input id="f-tuNgayTime" type="text" inputmode="numeric" maxlength="5" placeholder="00:00"
+                title="Giờ 24h từ 00:00 đến 23:59" style="width: 74px; text-align: center;">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-denNgayDate">Dự kiến đến ngày (24h)</label>
+            <div style="display: flex; gap: 6px;">
+              <input id="f-denNgayDate" type="date" style="flex: 1; min-width: 0;">
+              <input id="f-denNgayTime" type="text" inputmode="numeric" maxlength="5" placeholder="23:59"
+                title="Giờ 24h từ 00:00 đến 23:59" style="width: 74px; text-align: center;">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-soDonToiThieu">Số đơn tối thiểu</label>
+            <input id="f-soDonToiThieu" name="soDonToiThieu" type="number" min="0" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="f-tyLeTaiToiThieu">Tỷ lệ tải tối thiểu (%)</label>
+            <input id="f-tyLeTaiToiThieu" name="tyLeTaiToiThieu" type="number" min="0" max="100" step="0.01" value="0">
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px;">
+          <button type="button" class="btn" id="btn-dat-lai">Đặt lại</button>
+          <button type="submit" class="btn btn-primary" id="btn-loc">Thống kê</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <div class="summary" id="tom-tat-tai-trong"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="bang-thong-ke">
+          <thead>
+            <tr>
+              <th>Mã chuyến</th>
+              <th>Tuyến vận chuyển</th>
+              <th>Xuất phát dự kiến</th>
+              <th>Phương tiện</th>
+              <th>Tài xế</th>
+              <th>Trạng thái</th>
+              <th style="text-align: right;">Số đơn</th>
+              <th style="text-align: right;">Số kiện</th>
+              <th style="text-align: right;">Khối lượng (kg)</th>
+              <th style="text-align: right;">Tải tối đa (kg)</th>
+              <th style="text-align: right;">Thể tích (m³)</th>
+              <th style="text-align: right;">Tỷ lệ lấp đầy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="12" class="empty">Đang tải dữ liệu thống kê…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <b>Tổng tiền COD thực nhận chờ đối soát theo khách hàng</b>
+        </div>
+        <div class="summary" id="tom-tat-cod"></div>
+      </div>
+      <div class="table-wrap">
+        <table id="bang-cod">
+          <thead>
+            <tr>
+              <th>Mã KH</th>
+              <th>Tên khách hàng</th>
+              <th>Số điện thoại</th>
+              <th style="text-align: right;">Điểm tích luỹ</th>
+              <th style="text-align: right;">Tiền COD chờ đối soát (VNĐ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="5" class="empty">Đang tải dữ liệu…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </main>
-  <script type="module">
-    import { renderHeader } from './js/ui.js';
-    renderHeader();
-  </script>
+  <script type="module" src="js/thong-ke.js"></script>
 </body>
+
 </html>

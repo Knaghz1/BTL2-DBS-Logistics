@@ -133,3 +133,34 @@ dialog.confirm { width: min(460px, 94vw); }
   .form-grid { grid-template-columns: 1fr; }
   .app-header { flex-wrap: wrap; height: auto; padding: 10px 16px; gap: 8px; }
 }
+
+/* ---------- Bộ lọc & sắp xếp (3.2) ---------- */
+.filter-card { margin-bottom: 16px; padding: 14px 16px; }
+.filter-card .alert { margin-top: 12px; margin-bottom: 0; }
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+.filter-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.toolbar-controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.sort-control { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.sort-control select {
+  border: 1px solid #c8d0da; border-radius: 6px; padding: 5px 8px;
+  font-size: 13px; font-family: inherit; background: #fff; color: var(--text);
+}
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { background: #eef2f7; color: var(--text); }
+th.sortable.active { color: var(--primary-dark); }
+.sort-icon { font-size: 11px; margin-left: 4px; opacity: .55; }
+th.sortable.active .sort-icon { opacity: 1; }
+.row-actions { display: flex; gap: 6px; }
+
+@media (max-width: 1024px) {
+  .filter-grid { grid-template-columns: 1fr 1fr; }
+  .filter-actions { grid-column: 1 / -1; justify-content: flex-end; }
+}
+@media (max-width: 640px) {
+  .filter-grid { grid-template-columns: 1fr; }
+}

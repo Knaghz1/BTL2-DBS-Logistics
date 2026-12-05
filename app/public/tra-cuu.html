@@ -12,18 +12,95 @@
     <div class="page-title">
       <div>
         <h1>Tra cứu chuyến xe</h1>
-        <p>Màn hình 3.2: danh sách từ <code>sp_TraCuuChuyenXe</code>, tìm kiếm, sắp xếp, sửa/xoá trên từng dòng.</p>
+        <p>Tìm kiếm, lọc và sắp xếp danh sách chuyến xe qua thủ tục <code>sp_TraCuuChuyenXe</code>; hỗ trợ thêm, sửa, xoá trực tiếp.</p>
+      </div>
+      <button class="btn btn-primary" id="btn-them">+ Thêm chuyến xe</button>
+    </div>
+
+    <form class="card filter-card" id="form-tra-cuu" novalidate>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="f-tuKhoa">Từ khoá</label>
+          <input id="f-tuKhoa" name="tuKhoa" type="search" maxlength="100"
+                 placeholder="Biển số xe, tên tài xế, tên bưu cục…">
+        </div>
+        <div class="field">
+          <label for="f-trangThai">Trạng thái</label>
+          <select id="f-trangThai" name="trangThai">
+            <option value="">-- Tất cả trạng thái --</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-buuCucXuatPhat">Bưu cục xuất phát</label>
+          <select id="f-buuCucXuatPhat" name="buuCucXuatPhat">
+            <option value="">-- Tất cả bưu cục --</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-buuCucDen">Bưu cục đích</label>
+          <select id="f-buuCucDen" name="buuCucDen">
+            <option value="">-- Tất cả bưu cục --</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary" id="btn-tim">Tìm kiếm</button>
+          <button type="button" class="btn" id="btn-dat-lai">Xoá bộ lọc</button>
+        </div>
+      </div>
+      <div class="alert error" id="tra-cuu-error" hidden></div>
+    </form>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="summary" id="tom-tat"></div>
+        <div class="toolbar-controls">
+          <label class="sort-control" for="sap-xep">
+            Sắp xếp:
+            <select id="sap-xep">
+              <option value="Thoi_Gian_Du_Kien:desc">Xuất phát dự kiến (mới nhất)</option>
+              <option value="Thoi_Gian_Du_Kien:asc">Xuất phát dự kiến (cũ nhất)</option>
+              <option value="Ma_Chuyen:asc">Mã chuyến (tăng dần)</option>
+              <option value="Ma_Chuyen:desc">Mã chuyến (giảm dần)</option>
+              <option value="tuyen:asc">Tuyến đường (A → Z)</option>
+              <option value="tuyen:desc">Tuyến đường (Z → A)</option>
+              <option value="Thoi_Gian_Thuc_Te:desc">Xuất phát thực tế (mới nhất)</option>
+              <option value="Thoi_Gian_Thuc_Te:asc">Xuất phát thực tế (cũ nhất)</option>
+              <option value="Bien_So_Xe_Su_Dung:asc">Biển số xe (A → Z)</option>
+              <option value="Bien_So_Xe_Su_Dung:desc">Biển số xe (Z → A)</option>
+              <option value="Tai_Trong_Toi_Da_Kg:desc">Tải trọng xe (cao → thấp)</option>
+              <option value="Tai_Trong_Toi_Da_Kg:asc">Tải trọng xe (thấp → cao)</option>
+              <option value="Ten_Tai_Xe:asc">Tài xế (A → Z)</option>
+              <option value="Ten_Tai_Xe:desc">Tài xế (Z → A)</option>
+              <option value="Trang_Thai_Chuyen:asc">Trạng thái (Chờ → Huỷ)</option>
+              <option value="Trang_Thai_Chuyen:desc">Trạng thái (Huỷ → Chờ)</option>
+            </select>
+          </label>
+          <label class="switch" title="Tắt để gửi thẳng dữ liệu xuống thủ tục và xem lỗi do CSDL trả về">
+            <input type="checkbox" id="kiem-tra-giao-dien" checked>
+            Kiểm tra dữ liệu ở giao diện
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="bang-tra-cuu">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="Ma_Chuyen">Mã <span class="sort-icon">⇅</span></th>
+              <th class="sortable" data-sort="tuyen">Tuyến <span class="sort-icon">⇅</span></th>
+              <th class="sortable" data-sort="Thoi_Gian_Du_Kien">Xuất phát dự kiến <span class="sort-icon">⇅</span></th>
+              <th class="sortable" data-sort="Thoi_Gian_Thuc_Te">Xuất phát thực tế <span class="sort-icon">⇅</span></th>
+              <th class="sortable" data-sort="Bien_So_Xe_Su_Dung">Phương tiện <span class="sort-icon">⇅</span></th>
+              <th class="sortable" data-sort="Ten_Tai_Xe">Tài xế <span class="sort-icon">⇅</span></th>
+              <th class="sortable" data-sort="Trang_Thai_Chuyen">Trạng thái <span class="sort-icon">⇅</span></th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="8" class="empty">Đang tải…</td></tr></tbody>
+        </table>
       </div>
     </div>
-    <div class="card placeholder">
-      Đang phát triển.<br><br>
-      Gợi ý: <code>import { moFormChuyenXe, xoaChuyenXe } from './js/chuyen-xe-form.js'</code>
-      để mở form thêm/sửa và xoá của màn hình 3.1.
-    </div>
   </main>
-  <script type="module">
-    import { renderHeader } from './js/ui.js';
-    renderHeader();
-  </script>
+  <script type="module" src="js/tra-cuu.js"></script>
 </body>
 </html>

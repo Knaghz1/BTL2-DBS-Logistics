@@ -15,10 +15,11 @@ app.get('/api/health', asyncRoute(async (req, res) => {
 
 // Danh mục dùng chung (bưu cục, tài xế, phương tiện).
 app.use('/api/danh-muc', require('./routes/danhMuc'));
+// 3.2 - Tra cứu chuyến xe (đặt TRƯỚC /api/chuyen-xe).
+app.use('/api/chuyen-xe/tra-cuu', require('./routes/traCuu'));
 // 3.1 - Thêm / sửa / xoá chuyến xe.
 app.use('/api/chuyen-xe', require('./routes/chuyenXe'));
-// 3.2 và 3.3: đăng ký route tại đây khi hoàn thành, ví dụ:
-// app.use('/api/chuyen-xe/tra-cuu', require('./routes/traCuu'));  // đặt TRƯỚC dòng /api/chuyen-xe ở trên
+// 3.3: đăng ký route tại đây khi hoàn thành, ví dụ:
 // app.use('/api/thong-ke', require('./routes/thongKe'));
 
 app.use('/api', (req, res) => {

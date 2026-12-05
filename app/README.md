@@ -5,7 +5,7 @@ Node.js + Express + `mysql2`, giao diện HTML/CSS/JS thuần (ES module, không
 | Màn hình | Trang | Trạng thái |
 |---|---|---|
 | 3.1 Quản lý chuyến xe (thêm/sửa/xoá qua thủ tục 2.1) | `chuyen-xe.html` | Xong |
-| 3.2 Tra cứu chuyến xe | `tra-cuu.html` | Chờ làm |
+| 3.2 Tra cứu chuyến xe | `tra-cuu.html` | Xong |
 | 3.3 Thống kê tải trọng | `thong-ke.html` | Chờ làm |
 
 ## Chạy ứng dụng
@@ -41,17 +41,19 @@ app/
 ├── errors.js              Chuyển lỗi về dạng { ok:false, code, message }
 ├── routes/
 │   ├── danhMuc.js         GET bưu cục, tài xế, phương tiện (dùng chung)
+│   ├── traCuu.js          3.2: API tra cứu chuyến xe (sp_TraCuuChuyenXe)
 │   └── chuyenXe.js        3.1: API thêm/sửa/xoá chuyến xe
 └── public/
     ├── chuyen-xe.html     Màn hình 3.1
-    ├── tra-cuu.html       Màn hình 3.2 (khung)
+    ├── tra-cuu.html       Màn hình 3.2
     ├── thong-ke.html      Màn hình 3.3 (khung)
     ├── css/style.css      Giao diện chung
     └── js/
         ├── api.js         Gọi API, ném ApiError { code, message, field }
         ├── ui.js          Menu + trạng thái CSDL, toast, hộp xác nhận, định dạng ngày/tiền/trạng thái
         ├── chuyen-xe-form.js   Form thêm/sửa + xoá (dùng lại ở 3.2)
-        └── chuyen-xe.js   Logic trang 3.1
+        ├── chuyen-xe.js   Logic trang 3.1
+        └── tra-cuu.js     Logic trang 3.2
 ```
 
 ## API
@@ -63,6 +65,7 @@ Thành công: `{ ok: true, data, message? }`. Lỗi: `{ ok: false, code, message
 |---|---|---|---|
 | GET | `/api/health` | `SELECT DATABASE(), VERSION()` | |
 | GET | `/api/danh-muc/buu-cuc` · `/tai-xe` · `/phuong-tien` | SELECT | |
+| GET | `/api/chuyen-xe/tra-cuu` | **`sp_TraCuuChuyenXe`** | query: `trangThai`, `buuCucXuatPhat`, `buuCucDen`, `tuKhoa` |
 | GET | `/api/chuyen-xe` | SELECT (danh sách ngắn cho 3.1) | |
 | GET | `/api/chuyen-xe/ma-goi-y` | `MAX(Ma_Chuyen)+1` | |
 | GET | `/api/chuyen-xe/:ma` | SELECT 1 chuyến | |
